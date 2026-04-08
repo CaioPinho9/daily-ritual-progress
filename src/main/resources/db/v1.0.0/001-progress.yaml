@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: progress-001
+      author: caiopinho
+      changes:
+        - createTable:
+            tableName: tb_plan_progress
+            columns:
+              - column: {name: co_seq_plan_progress, type: BIGINT, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: co_user, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: co_plan, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: nu_completed_sessions, type: integer, constraints: {nullable: false}}
+              - column: {name: nu_current_streak, type: integer, constraints: {nullable: false}}
+              - column: {name: nu_weekly_completed, type: integer, constraints: {nullable: false}}
+              - column: {name: dt_last_completed_on, type: date}
+        - createTable:
+            tableName: tb_processed_events
+            columns:
+              - column: {name: co_event_id, type: varchar(255), constraints: {primaryKey: true, nullable: false}}
