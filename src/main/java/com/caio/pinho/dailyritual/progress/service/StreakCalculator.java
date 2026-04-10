@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

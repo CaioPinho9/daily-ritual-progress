@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.service;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -7,6 +7,14 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.caio.pinho.dailyritual.progress.dto.DashboardResponse;
+import com.caio.pinho.dailyritual.progress.dto.PlanProgressResponse;
+import com.caio.pinho.dailyritual.progress.dto.SessionCompletedPayload;
+import com.caio.pinho.dailyritual.progress.model.PlanProgress;
+import com.caio.pinho.dailyritual.progress.model.ProcessedEvent;
+import com.caio.pinho.dailyritual.progress.repository.PlanProgressRepository;
+import com.caio.pinho.dailyritual.progress.repository.ProcessedEventRepository;
 
 @Service
 public class ProgressService {

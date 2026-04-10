@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.controller;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.caio.pinho.dailyritual.progress.dto.DashboardResponse;
+import com.caio.pinho.dailyritual.progress.dto.PlanProgressResponse;
+import com.caio.pinho.dailyritual.progress.service.ProgressService;
 import com.caio.pinho.dailyritual.shared.security.AuthenticatedUser;
 
 @RestController

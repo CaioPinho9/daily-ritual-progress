@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.dto;
 
 import java.time.LocalDateTime;
 

@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

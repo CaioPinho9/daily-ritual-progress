@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.dto;
 
 public record PlanProgressResponse(Long planId, int completedSessions, int currentStreak, int weeklyCompleted) {
 }

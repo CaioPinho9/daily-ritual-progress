@@ -6,6 +6,8 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
+import com.caio.pinho.dailyritual.progress.service.StreakCalculator;
+
 class StreakCalculatorTest {
 
 	private final StreakCalculator streakCalculator = new StreakCalculator();

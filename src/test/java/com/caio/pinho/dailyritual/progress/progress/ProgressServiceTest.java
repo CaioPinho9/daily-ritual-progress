@@ -16,6 +16,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.test.context.ActiveProfiles;
 
+import com.caio.pinho.dailyritual.progress.dto.DashboardResponse;
+import com.caio.pinho.dailyritual.progress.dto.PlanProgressResponse;
+import com.caio.pinho.dailyritual.progress.dto.SessionCompletedPayload;
+import com.caio.pinho.dailyritual.progress.repository.PlanProgressRepository;
+import com.caio.pinho.dailyritual.progress.repository.ProcessedEventRepository;
+import com.caio.pinho.dailyritual.progress.service.ProgressService;
+
 @SpringBootTest
 @ActiveProfiles("test")
 class ProgressServiceTest {

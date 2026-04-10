@@ -1,4 +1,4 @@
-package com.caio.pinho.dailyritual.progress.progress;
+package com.caio.pinho.dailyritual.progress.messaging;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
@@ -7,9 +7,14 @@ import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+
+import com.caio.pinho.dailyritual.progress.dto.SessionCompletedPayload;
+import com.caio.pinho.dailyritual.progress.service.ProgressService;
+import com.caio.pinho.dailyritual.shared.config.AppSqsProperties;
+import com.caio.pinho.dailyritual.shared.messaging.MessageConsumer;
 
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageRequest;
@@ -17,7 +22,8 @@ import software.amazon.awssdk.services.sqs.model.Message;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
 
 @Component
-public class SqsSessionCompletedConsumer {
+@ConditionalOnProperty(prefix = "app.messaging", name = "provider", havingValue = "sqs", matchIfMissing = true)
+public class SqsSessionCompletedConsumer implements MessageConsumer<String> {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(SqsSessionCompletedConsumer.class);
 	private static final Pattern TYPE_PATTERN = Pattern.compile("\"type\":\"([^\"]+)\"");
@@ -33,10 +39,10 @@ public class SqsSessionCompletedConsumer {
 	public SqsSessionCompletedConsumer(
 			SqsClient sqsClient,
 			ProgressService progressService,
-			@Value("${app.sqs.session-events-queue-url:http://localhost:4566/000000000000/session-events}") String queueUrl) {
+			AppSqsProperties sqsProperties) {
 		this.sqsClient = sqsClient;
 		this.progressService = progressService;
-		this.queueUrl = queueUrl;
+		this.queueUrl = sqsProperties.sessionEventsQueueUrl();
 	}
 
 	@Scheduled(fixedDelay = 5000)
@@ -44,7 +50,8 @@ public class SqsSessionCompletedConsumer {
 		try {
 			for (Message message : sqsClient.receiveMessage(
 					ReceiveMessageRequest.builder().queueUrl(queueUrl).maxNumberOfMessages(10).waitTimeSeconds(1).build()).messages()) {
-				process(message);
+				consume(message.body());
+				delete(message);
 			}
 		}
 		catch (Exception exception) {
@@ -52,10 +59,9 @@ public class SqsSessionCompletedConsumer {
 		}
 	}
 
-	private void process(Message message) {
-		String body = message.body();
+	@Override
+	public void consume(String body) {
 		if (!"SessionCompleted".equals(extract(TYPE_PATTERN, body))) {
-			delete(message);
 			return;
 		}
 
@@ -69,11 +75,9 @@ public class SqsSessionCompletedConsumer {
 					Long.parseLong(userId),
 					Long.parseLong(planId),
 					LocalDateTime.parse(occurredAt)));
-			delete(message);
 		}
 		catch (DateTimeParseException | IllegalArgumentException exception) {
 			LOGGER.warn("Invalid SessionCompleted message: {}", body, exception);
-			delete(message);
 		}
 	}
 
